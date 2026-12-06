@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROVER V1 — Hands-Free AI Vision Golf Caddie | $49 Refundable Pre-Order</title>
+  <meta name="description" content="Walk 18 holes completely hands-free. No belt-clip remote, no Bluetooth dropouts. Reserve Founders Batch #1 (ships in 6 weeks) for $49 refundable today — locks $1,499 V1 pricing ($700 off $2,199 MSRP)." />
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="https://jonathanpeterwu.github.io/rover-caddie/" />
+  <meta property="og:title" content="ROVER V1 — Hands-Free AI Vision Golf Caddie ($1,499 Founder Batch)" />
+  <meta property="og:description" content="Zero belt clips. Onboard 3D stereo vision follows 6 feet behind your heels. Reserve 1 of 50 Batch #1 slots for $49 refundable today — ships in 6 weeks." />
+  <meta property="og:image" content="https://jonathanpeterwu.github.io/rover-caddie/assets/og_preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ROVER V1 — Hands-Free AI Vision Golf Caddie" />
+  <meta name="twitter:description" content="Walk 18 holes like you have a tour caddie. $49 refundable deposit locks $1,499 Batch #1 pricing ($700 off retail)." />
+  <meta name="twitter:image" content="https://jonathanpeterwu.github.io/rover-caddie/assets/og_preview.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div class="top-notice">
+    Founders Batch #1 Limited to <span id="top-total-slots">50</span> Units &middot; <strong>Ships in 6 Weeks</strong> &middot; Direct Weekly SMS Build Videos from Our Shop
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" id="nav-brand-link">
+        <span class="brand-icon" aria-hidden="true">R</span>
+        <span class="brand-name">ROVER V1</span>
+        <span class="brand-edition">Autonomous Golf Caddie</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#vision-demo" id="nav-vision-link">Live Vision Demo</a>
+        <a href="#how-it-works" id="nav-how-link">Hardware</a>
+        <a href="#six-week-build" id="nav-build-link">6-Week Ship Plan</a>
+        <a href="#compare" id="nav-compare-link">Compare</a>
+        <a href="#faq" id="nav-faq-link">FAQ</a>
+      </nav>
+      <button type="button" class="btn-primary" id="header-reserve-btn">
+        Reserve Batch #1 &mdash; $49
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO & BUY BOX -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="gallery-wrap">
+            <div class="stage-frame">
+              <img
+                id="hero-stage-img"
+                src="./assets/v1_fairway_hero.webp"
+                alt="ROVER V1 matte-black autonomous golf caddie following a walking golfer hands-free down a sunlit fairway"
+              />
+              <div class="stage-caption-bar">
+                <span id="stage-caption-text">Stereo depth camera locks onto your torso &amp; stride at 2.0 meters — zero belt remote needed.</span>
+                <span class="stage-caption-tag" id="stage-caption-tag">01 / Fairway Follow</span>
+              </div>
+            </div>
+
+            <div class="thumb-strip" role="tablist" aria-label="Product Views">
+              <button
+                type="button"
+                class="thumb-btn"
+                id="thumb-btn-0"
+                role="tab"
+                aria-selected="true"
+                data-src="./assets/v1_fairway_hero.webp"
+                data-caption="Stereo depth camera locks onto your torso & stride at 2.0 meters — zero belt remote needed."
+                data-tag="01 / Fairway Follow"
+              >
+                <img src="./assets/v1_fairway_hero.webp" alt="Fairway hands-free follow view" />
+                <span>Fairway Follow</span>
+              </button>
+              <button
+                type="button"
+                class="thumb-btn"
+                id="thumb-btn-1"
+                role="tab"
+                aria-selected="false"
+                data-src="./assets/v1_studio_anatomy.webp"
+                data-caption="Anodized aluminum frame, UV-ASA stereo vision pod, 7-inch daylight screen & swappable 24V LiFePO4 pack."
+                data-tag="02 / V1 Hardware"
+              >
+                <img src="./assets/v1_studio_anatomy.webp" alt="Studio hardware anatomy view" />
+                <span>Studio Anatomy</span>
+              </button>
+              <button
+                type="button"
+                class="thumb-btn"
+                id="thumb-btn-2"
+                role="tab"
+                aria-selected="false"
+                data-src="./assets/v1_vertical_follow.webp"
+                data-caption="Walk with coffee in hand and empty pockets. Automatic hill-braking on 15-degree wet slopes."
+                data-tag="03 / Hands-Free Walk"
+              >
+                <img src="./assets/v1_vertical_follow.webp" alt="Morning fairway hands-free walk" />
+                <span>Hands-Free</span>
+              </button>
+              <button
+                type="button"
+                class="thumb-btn"
+                id="thumb-btn-3"
+                role="tab"
+                aria-selected="false"
+                data-src="./assets/v1_trunk_fold.webp"
+                data-caption="Folds flat in 10 seconds to fit your SUV or sedan trunk beside your stand or cart bag."
+                data-tag="04 / Trunk Fold"
+              >
+                <img src="./assets/v1_trunk_fold.webp" alt="Folded caddie lifting into SUV trunk" />
+                <span>10s Trunk Fold</span>
+              </button>
+            </div>
+
+            <div class="trust-strip">
+              <div>
+                <strong>100% Refundable</strong>
+                One-click $49 refund anytime before your caddie ships.
+              </div>
+              <div>
+                <strong>Ships in 6 Weeks</strong>
+                Built from proven industrial robotics modules, zero mold delays.
+              </div>
+              <div>
+                <strong>Weekly SMS Videos</strong>
+                Raw bench &amp; fairway test videos texted to you every Friday.
+              </div>
+            </div>
+          </div>
+
+          <!-- Buy Box -->
+          <div class="buy-panel">
+            <div class="eyebrow-meta">Founders Batch #1 &middot; Direct Pre-Order</div>
+            <h1>Walk 18 holes like you have a tour caddie.</h1>
+            <p class="hero-lead">
+              Most electric push carts still make you thumb a plastic remote on every shot or clip a finicky beacon to your belt. ROVER V1 uses onboard stereo AI vision to follow 6 feet behind your heels automatically.
+            </p>
+
+            <div class="price-ledger">
+              <div class="price-headline-row">
+                <div class="deposit-due">
+                  $49 <span>refundable deposit today</span>
+                </div>
+                <span class="savings-tag">Save $700 vs. Retail</span>
+              </div>
+              <div class="price-breakdown">
+                <div class="price-breakdown-row">
+                  <span>Locked Batch #1 Founder Price</span>
+                  <span><strong id="locked-total-price">$1,499</strong> <span class="strike">$2,199 MSRP</span></span>
+                </div>
+                <div class="price-breakdown-row">
+                  <span>Balance due only when ready to ship (Week 6)</span>
+                  <span id="balance-due-display">$1,450</span>
+                </div>
+                <div class="price-breakdown-row">
+                  <span>Estimated Doorstep Delivery</span>
+                  <span><strong>6 Weeks from Order Lock</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <label class="addon-card" id="battery-addon-label" for="addon-extra-battery">
+              <input type="checkbox" id="addon-extra-battery" />
+              <div class="addon-body">
+                <div class="addon-title-line">
+                  <span>Add 2nd Snap-In 24V LiFePO4 Battery (36+ Holes)</span>
+                  <span>+$199 <span class="strike">$299</span></span>
+                </div>
+                <div class="addon-desc">
+                  Billed at shipment ($0 extra today). Drops in with one latch for weekend 36-hole tournaments.
+                </div>
+              </div>
+            </label>
+
+            <div class="batch-meter">
+              <div class="batch-meter-top">
+                <span><strong>Batch #1 Allocation:</strong> <span id="slots-claimed-count">13</span> of 50 reserved</span>
+                <span id="slots-left-label">37 spots left</span>
+              </div>
+              <div class="batch-meter-bar">
+                <div class="batch-meter-fill" id="batch-meter-fill"></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary cta-button-xl" id="hero-checkout-btn">
+              Reserve My ROVER V1 &mdash; $49 Refundable Deposit
+            </button>
+            <p class="guarantee-note">
+              Backed by our <a href="./legal.html#refund">1-Click Deposit Refund Guarantee</a> + 30-Day Fairway Trial.
+            </p>
+
+            <ul class="spec-quicklist">
+              <li><span>Autonomy</span> <strong>Onboard Stereo AI Depth Lock (No Wi-Fi/Cell)</strong></li>
+              <li><span>Drivetrain</span> <strong>Dual 24V 250W Brushless Hub Motors + Hill Brake</strong></li>
+              <li><span>Range</span> <strong>27 Holes Standard (25.6V 20Ah LiFePO4, 3,000+ Cycles)</strong></li>
+              <li><span>Folded Size</span> <strong>74 &times; 58 &times; 34 cm &middot; Fits Any Trunk</strong></li>
+              <li><span>Manual Mode</span> <strong>7" Handle Touchscreen + Phone/Watch Remote</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE STEREO VISION DEMO -->
+    <section class="section-block" id="vision-demo">
+      <div class="container">
+        <div class="section-header">
+          <h2>See how Stereo 3D Person-Lock behaves on course.</h2>
+          <p>
+            Unlike belt-beacon carts that chase erratic radio reflections or lose lock behind your back, ROVER V1 measures exact millimeter depth 30 times per second. Tap a scenario below:
+          </p>
+        </div>
+
+        <div class="sim-card">
+          <div>
+            <div class="eyebrow-meta" style="margin-bottom:6px;">Interactive Behavior Preview</div>
+            <p style="font-size:14px;color:var(--text-secondary);" id="sim-status-copy">
+              Matches your walking stride at a smooth 2.0 m standoff—even on doglegs.
+            </p>
+            <div class="sim-modes">
+              <button type="button" class="sim-mode-btn active" id="sim-btn-walk" data-mode="walk">
+                1. Fairway Stride (2.0m Virtual Leash)
+                <span>Smooth proportional speed control with zero belt clip</span>
+              </button>
+              <button type="button" class="sim-mode-btn" id="sim-btn-stop" data-mode="stop">
+                2. Sudden Stop at Your Ball
+                <span>3D depth brake halts smoothly with 1.8m personal space</span>
+              </button>
+              <button type="button" class="sim-mode-btn" id="sim-btn-cross" data-mode="cross">
+                3. Playing Partner Walks Between You
+                <span>Holds target lock on you &amp; pauses safely—never steals lock</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="sim-canvas-wrap">
+            <canvas id="fairway-sim-canvas" width="720" height="250" aria-label="Interactive stereo vision fairway follow simulation"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HARDWARE TRIAD -->
+    <section class="section-block" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built to solve the three things golfers hate about electric carts.</h2>
+          <p>
+            Every component on ROVER V1 is chosen for durability on wet morning turf, steep approaches, and fast parking-lot transitions.
+          </p>
+        </div>
+
+        <div class="feature-triad">
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="./assets/v1_vertical_follow.webp" alt="Hands-free golfer walking ahead of ROVER V1" loading="lazy" />
+            </div>
+            <div class="feature-card-copy">
+              <h3>1. Zero Belt Clips or Pocket Remotes</h3>
+              <p>
+                Tap "Follow" once on the 1st tee. Stereo 3D depth vision locks onto your body geometry at 2.0 meters, smoothly matching your walking pace and stopping softly whenever you pause at your ball.
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="./assets/v1_studio_anatomy.webp" alt="ROVER V1 studio hardware close-up" loading="lazy" />
+            </div>
+            <div class="feature-card-copy">
+              <h3>2. Real 24V LiFePO4 + Dual Hub Torque</h3>
+              <p>
+                Twin high-torque 250W brushless hub motors climb 15-degree wet approaches without wheelspin and hold firm on downhill lies—powered by a safe, removable 25.6V 20Ah LiFePO4 pack rated for 10+ seasons.
+              </p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-card-media">
+              <img src="./assets/v1_trunk_fold.webp" alt="ROVER V1 folding into an SUV trunk" loading="lazy" />
+            </div>
+            <div class="feature-card-copy">
+              <h3>3. 10-Second Fold &amp; Lift-Out Battery</h3>
+              <p>
+                Pop out the 24V battery box by its top handle to charge in your garage, unlatch the main hinge, and slide the frame straight into your trunk right next to your clubs.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-WEEK BUILD & WEEKLY SMS PLEDGE -->
+    <section class="section-block" id="six-week-build">
+      <div class="container">
+        <div class="founder-pledge">
+          <div>
+            <h2>How we ship Batch #1 in 6 weeks (while crowdfunding carts slip 14 months).</h2>
+            <p>
+              Hardware projects stall when they take pre-orders and spend a year waiting on overseas plastic tooling. For Batch #1 (50 units), we engineered ROVER V1 around industrial robotics modules in stock today and precision carbon-textured UV-ASA enclosures printed in-house.
+            </p>
+            <p>
+              The moment you reserve your $49 spot, you join our <strong>Founders SMS Build List</strong>. Every Friday, I text all 50 buyers a raw, unedited phone video from the workbench and fairway as your caddie is built and tested.
+            </p>
+            <button type="button" class="btn-primary" id="pledge-reserve-btn">
+              Join Batch #1 + Weekly SMS List &mdash; $49
+            </button>
+          </div>
+
+          <div class="week-steps">
+            <div class="week-row">
+              <span class="week-badge">Week 1</span>
+              <span class="week-text">Lock 50-unit Batch #1 hardware batch (anodized folding frames, dual 250W hub wheels, Luxonis stereo depth cameras, Orin AI compute, 24V LiFePO4 packs).</span>
+            </div>
+            <div class="week-row">
+              <span class="week-badge">Week 2–3</span>
+              <span class="week-text">Print weatherproof UV-ASA camera &amp; electronics pods in-house; assemble pilot carts &amp; text you unedited 9-hole fairway test footage.</span>
+            </div>
+            <div class="week-row">
+              <span class="week-badge">Week 4–5</span>
+              <span class="week-text">Final assembly of all 50 Batch #1 carts, hose-down weather check, 15-degree hill load test with a 30 lb bag, and individual serial sign-off.</span>
+            </div>
+            <div class="week-row">
+              <span class="week-badge">Week 6</span>
+              <span class="week-text">Text you your cart's serial bench-test video, collect final balance, and ship UPS/FedEx Ground straight to your door.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="section-block" id="compare">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why golfers are switching from remote carts.</h2>
+          <p>True hands-free stereo vision at $1,499 Founder pricing—hundreds less than legacy beacon carts.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="highlight-col">ROVER V1 (Batch #1)</th>
+                <th>Legacy "Follow" Carts</th>
+                <th>Standard Remote Carts</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Price</td>
+                <td class="highlight-col">$1,499 Founder ($49 today)</td>
+                <td>$2,299 – $2,699</td>
+                <td>$1,099 – $1,599</td>
+              </tr>
+              <tr>
+                <td>How It Follows You</td>
+                <td class="highlight-col">Onboard 3D Stereo AI Vision (Zero Clip)</td>
+                <td>Belt-Clip Transponder / Remote</td>
+                <td>Manual Thumb Remote Only</td>
+              </tr>
+              <tr>
+                <td>Obstacle &amp; Golfer Stopping</td>
+                <td class="highlight-col">Real-Time 3D Depth Stop (&lt; 0.5m)</td>
+                <td>Blind Ultrasonic / None</td>
+                <td>None (Runs Into Bunkers if Distracted)</td>
+              </tr>
+              <tr>
+                <td>Battery Chemistry</td>
+                <td class="highlight-col">25.6V 20Ah LiFePO4 (3,000+ Cycles)</td>
+                <td>Proprietary Li-Ion (500–800 Cycles)</td>
+                <td>Proprietary Li-Ion ($350+ Replacement)</td>
+              </tr>
+              <tr>
+                <td>Lead Time</td>
+                <td class="highlight-col">6 Weeks + Weekly Founder SMS Videos</td>
+                <td>In Stock at $2,500+</td>
+                <td>In Stock</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-block" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2>Straight answers before you put down $49.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary id="faq-q1">How does the $49 refundable deposit work?</summary>
+            <p>
+              Your $49 deposit reserves one of the 50 Batch #1 build slots and locks in the $1,499 Founder price ($700 below our $2,199 retail MSRP). You are not charged the remaining $1,450 until Week 6 when we text you a video of your completed caddie passing bench inspection. Reply "REFUND" to any text or email prior to shipment for a full $49 refund the same business day.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary id="faq-q2">What happens around putting greens, tee boxes, and narrow bridges?</summary>
+            <p>
+              Tap "Park" on the handle screen (or press the physical handlebar button) at the edge of the green—active hill braking holds the cart steady on slopes up to 15 degrees. For narrow timber bridges or tight parking lots, grab the handle to walk it manually or use manual RC mode on your phone.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary id="faq-q3">Will it accidentally follow another player in my foursome?</summary>
+            <p>
+              When you tap "Follow" behind your cart, ROVER V1 locks onto your continuous 3D depth track and torso profile. If another golfer crosses right between you and the caddie, it smoothly pauses until your lane clears rather than switching targets.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary id="faq-q4">Does it fit both stand bags and full-size tour/cart bags?</summary>
+            <p>
+              Yes. Adjustable upper and lower elastic saddle straps secure any standard stand bag, hybrid bag, or 14-way cart bag up to 35 lbs (16 kg) without twisting.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 ROVER Golf Robotics &middot; Engineered &amp; Assembled in USA</div>
+      <div class="footer-links">
+        <a href="./legal.html#refund">100% Refund Guarantee</a>
+        <a href="./legal.html#shipping">6-Week Shipping Terms</a>
+        <a href="./legal.html#sms">SMS Build Updates</a>
+        <a href="./legal.html#privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom CTA -->
+  <div class="mobile-sticky-cta">
+    <div>
+      <strong style="display:block;font-size:15px;">$49 Deposit Today</strong>
+      <span style="font-size:12px;color:var(--text-secondary);">Locks $1,499 ($700 Off) &middot; 6-Wk Ship</span>
+    </div>
+    <button type="button" class="btn-primary" id="mobile-reserve-btn">Reserve Now</button>
+  </div>
+
+  <!-- Draft / Fallback Pre-Order Checkout Modal (auto-bypassed once stripeDepositStandardUrl is set in config.js) -->
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <div class="eyebrow-meta" style="margin-bottom:4px;">Batch #1 Reservation</div>
+          <h3 id="modal-title" style="font-size:21px;letter-spacing:-0.02em;">Reserve Your ROVER V1 ($49)</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close checkout modal">&times;</button>
+      </div>
+
+      <div class="sms-callout">
+        <strong>Weekly Founder Build Texts:</strong> Enter your mobile number below so we can text you every Friday's shop &amp; fairway build video (plus your unit's Week-6 serial test clip).
+      </div>
+
+      <form id="preorder-form">
+        <div class="form-field">
+          <label for="buyer-name">Full Name</label>
+          <input type="text" id="buyer-name" required placeholder="Alex Morgan" autocomplete="name" />
+        </div>
+        <div class="form-field">
+          <label for="buyer-email">Email Address (Order Receipt)</label>
+          <input type="email" id="buyer-email" required placeholder="alex@example.com" autocomplete="email" />
+        </div>
+        <div class="form-field">
+          <label for="buyer-phone">Mobile Number (For Friday Build Video Texts)</label>
+          <input type="tel" id="buyer-phone" required placeholder="(555) 234-5678" autocomplete="tel" />
+        </div>
+        <div class="form-field">
+          <label for="buyer-bag">What do you currently use on course?</label>
+          <select id="buyer-bag">
+            <option value="manual_push">Manual Push Cart (Clicgear / Bag Boy / Sun Mountain)</option>
+            <option value="carry_bag">Carry Stand Bag</option>
+            <option value="electric_remote">Remote Electric Cart (MGI / Alphard / Motocaddy)</option>
+            <option value="riding_cart">Riding Cart (Want to Walk More)</option>
+          </select>
+        </div>
+
+        <div class="receipt-box" style="margin-bottom:16px;">
+          <div class="price-breakdown-row">
+            <span>Due Today (100% Refundable Deposit)</span>
+            <strong>$49.00</strong>
+          </div>
+          <div class="price-breakdown-row" style="margin-top:4px;color:var(--text-secondary);">
+            <span id="modal-config-summary">ROVER V1 (27-Hole Standard Pack)</span>
+            <span id="modal-balance-summary">$1,450 at Week 6 ship</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary cta-button-xl" id="submit-deposit-btn">
+          Continue &amp; Lock Batch #1 Spot ($49)
+        </button>
+        <p class="guarantee-note" style="margin-top:10px;">
+          By reserving, you agree to our <a href="./legal.html#refund">Refund Terms</a> &amp; <a href="./legal.html#sms">Weekly SMS Updates</a> (reply STOP anytime).
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var cfg = window.ROVER_SITE_CONFIG || {};
+      window.roverTrack("PageView", { page: "index" });
+
+      // Sync Batch #1 allocation bar from config
+      var totalSlots = cfg.batchTotalSlots || 50;
+      var claimedSlots = cfg.batchClaimedSlots || 13;
+      document.getElementById("top-total-slots").textContent = String(totalSlots);
+      document.getElementById("slots-claimed-count").textContent = String(claimedSlots);
+      document.getElementById("slots-left-label").textContent = (totalSlots - claimedSlots) + " spots left";
+      document.getElementById("batch-meter-fill").style.width = ((claimedSlots / totalSlots) * 100).toFixed(1) + "%";
+
+      // Gallery Switcher
+      var stageImg = document.getElementById("hero-stage-img");
+      var captionText = document.getElementById("stage-caption-text");
+      var captionTag = document.getElementById("stage-caption-tag");
+      var thumbBtns = document.querySelectorAll(".thumb-btn");
+
+      thumbBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          thumbBtns.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+          btn.setAttribute("aria-selected", "true");
+          stageImg.src = btn.getAttribute("data-src");
+          captionText.textContent = btn.getAttribute("data-caption");
+          captionTag.textContent = btn.getAttribute("data-tag");
+          window.roverTrack("ViewContent", { content_name: btn.getAttribute("data-tag") });
+        });
+      });
+
+      // Extra Battery Add-on Toggle
+      var addonCheckbox = document.getElementById("addon-extra-battery");
+      var addonLabel = document.getElementById("battery-addon-label");
+      var lockedTotalEl = document.getElementById("locked-total-price");
+      var balanceDueEl = document.getElementById("balance-due-display");
+      var modalConfigSummary = document.getElementById("modal-config-summary");
+      var modalBalanceSummary = document.getElementById("modal-balance-summary");
+
+      function syncPricing() {
+        var extra = addonCheckbox.checked;
+        addonLabel.classList.toggle("selected", extra);
+        var base = cfg.founderPriceStandardUsd || 1499;
+        var bump = extra ? (cfg.extraBatteryPriceUsd || 199) : 0;
+        var dep = cfg.depositUsd || 49;
+        var total = base + bump;
+        var balance = total - dep;
+        lockedTotalEl.textContent = "$" + total.toLocaleString();
+        balanceDueEl.textContent = "$" + balance.toLocaleString();
+        modalConfigSummary.textContent = extra
+          ? "ROVER V1 + 2nd 24V LiFePO4 Pack (36+ Holes)"
+          : "ROVER V1 (27-Hole Standard Pack)";
+        modalBalanceSummary.textContent = "$" + balance.toLocaleString() + " at Week 6 ship";
+      }
+      addonCheckbox.addEventListener("change", syncPricing);
+      syncPricing();
+
+      // Build UTM client_reference_id for Stripe attribution back to Meta Static Ad #1..#4
+      function decorateStripeUrl(rawUrl, extraBattery) {
+        try {
+          var u = new URL(rawUrl);
+          var qs = new URLSearchParams(window.location.search);
+          var refParts = [
+            qs.get("utm_campaign") || "direct",
+            qs.get("utm_content") || "hero",
+            extraBattery ? "36hole" : "27hole"
+          ];
+          var cleanRef = refParts.join("__").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 64);
+          if (cleanRef) u.searchParams.set("client_reference_id", cleanRef);
+          return u.toString();
+        } catch (err) {
+          return rawUrl;
+        }
+      }
+
+      // Reserve CTA Handler (Routes straight to Stripe Payment Link if configured; else opens preview modal)
+      var modal = document.getElementById("checkout-modal");
+      function handleReserveClick() {
+        var extra = addonCheckbox.checked;
+        window.roverTrack("InitiateCheckout", {
+          value: cfg.depositUsd || 49,
+          currency: "USD",
+          content_ids: [extra ? "rover_v1_36hole" : "rover_v1_standard"]
+        });
+
+        var targetStripe = extra
+          ? (cfg.stripeDeposit36HoleUrl || cfg.stripeDepositStandardUrl)
+          : cfg.stripeDepositStandardUrl;
+
+        if (targetStripe && targetStripe.indexOf("https://") === 0) {
+          window.location.href = decorateStripeUrl(targetStripe, extra);
+          return;
+        }
+
+        syncPricing();
+        modal.classList.add("open");
+        setTimeout(function () {
+          document.getElementById("buyer-name").focus();
+        }, 60);
+      }
+
+      [
+        "header-reserve-btn",
+        "hero-checkout-btn",
+        "pledge-reserve-btn",
+        "mobile-reserve-btn"
+      ].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("click", handleReserveClick);
+      });
+
+      document.getElementById("modal-close-btn").addEventListener("click", function () {
+        modal.classList.remove("open");
+      });
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+
+      // Draft Modal Submit -> Redirects to thank-you.html just like Stripe Checkout!
+      document.getElementById("preorder-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("buyer-name").value.trim() || "Golfer";
+        var phone = document.getElementById("buyer-phone").value.trim() || "";
+        var extra = addonCheckbox.checked ? "1" : "0";
+        var sid = "demo_" + Date.now();
+        var nextUrl = "./thank-you.html?session_id=" + encodeURIComponent(sid)
+          + "&name=" + encodeURIComponent(name)
+          + "&phone=" + encodeURIComponent(phone)
+          + "&extra=" + extra;
+        window.location.href = nextUrl;
+      });
+
+      // Interactive Top-Down Stereo Vision Fairway Canvas
+      var canvas = document.getElementById("fairway-sim-canvas");
+      var ctx = canvas.getContext("2d");
+      var simMode = "walk";
+      var tSim = 0;
+      var caddieX = 110;
+      var golferX = 250;
+
+      var modeCopy = {
+        walk: "Matches your walking stride at a smooth 2.0 m standoff—even when you speed up or slow down.",
+        stop: "As soon as you pause behind your ball, stereo depth braking halts smoothly at 1.9 m—zero creeping.",
+        cross: "When a foursome partner walks right across the camera cone, ROVER pauses safely and keeps its lock on YOU."
+      };
+
+      document.querySelectorAll(".sim-mode-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".sim-mode-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          simMode = btn.getAttribute("data-mode");
+          tSim = 0;
+          caddieX = 100;
+          golferX = 240;
+          document.getElementById("sim-status-copy").textContent = modeCopy[simMode];
+        });
+      });
+
+      function drawSim() {
+        tSim += 0.016;
+        var w = canvas.width;
+        var h = canvas.height;
+        var cy = h * 0.52;
+
+        // Mowed fairway stripes
+        for (var sx = 0; sx < w; sx += 48) {
+          ctx.fillStyle = ((sx / 48) % 2 === 0) ? "#173827" : "#1B402D";
+          ctx.fillRect(sx, 0, 48, h);
+        }
+
+        // Scenario kinematics (70 px == 1.0 meter)
+        var pxPerMeter = 70;
+        var targetLeashPx = 2.0 * pxPerMeter;
+        var crossActive = false;
+        var crossY = -40;
+        var crossX = (caddieX + golferX) * 0.52;
+
+        if (simMode === "walk") {
+          golferX += 1.15;
+          if (golferX > w - 80) {
+            caddieX = 90;
+            golferX = 230;
+          }
+        } else if (simMode === "stop") {
+          if (golferX < 450) {
+            golferX += 1.35;
+          } else if (tSim > 6.2) {
+            tSim = 0;
+            caddieX = 95;
+            golferX = 235;
+          }
+        } else if (simMode === "cross") {
+          golferX += 0.85;
+          var phase = (tSim % 5.2);
+          crossY = -20 + phase * 62;
+          crossX = caddieX + 95;
+          crossActive = (crossY > cy - 58 && crossY < cy + 58);
+          if (golferX > w - 80) {
+            caddieX = 95;
+            golferX = 235;
+          }
+        }
+
+        var gapPx = golferX - caddieX;
+        var speedCmd = 0;
+        if (!crossActive && gapPx > targetLeashPx) {
+          speedCmd = Math.min(1.5, (gapPx - targetLeashPx) * 0.06);
+        }
+        caddieX += speedCmd;
+        var liveMeters = ((golferX - caddieX) / pxPerMeter).toFixed(2);
+
+        // Stereo 3D FOV Cone
+        ctx.beginPath();
+        ctx.moveTo(caddieX + 16, cy);
+        ctx.lineTo(golferX + 30, cy - 68);
+        ctx.lineTo(golferX + 30, cy + 68);
+        ctx.closePath();
+        ctx.fillStyle = crossActive ? "rgba(233, 199, 123, 0.16)" : "rgba(134, 239, 172, 0.14)";
+        ctx.fill();
+
+        // Standoff measurement line
+        ctx.strokeStyle = "rgba(255,255,255,0.55)";
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(caddieX + 20, cy);
+        ctx.lineTo(golferX - 14, cy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Caddie body + wheels
+        ctx.fillStyle = "#0D110F";
+        ctx.fillRect(caddieX - 20, cy - 22, 34, 7);
+        ctx.fillRect(caddieX - 20, cy + 15, 34, 7);
+        ctx.fillStyle = "#222925";
+        ctx.fillRect(caddieX - 16, cy - 15, 36, 30);
+        ctx.fillStyle = "#E9C77B";
+        ctx.fillRect(caddieX + 14, cy - 6, 6, 12);
+
+        // Locked Golfer
+        ctx.beginPath();
+        ctx.arc(golferX, cy, 13, 0, Math.PI * 2);
+        ctx.fillStyle = "#F8F6F1";
+        ctx.fill();
+        ctx.strokeStyle = "#4ADE80";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Crossing Distraction Player (Scenario 3)
+        if (simMode === "cross") {
+          ctx.beginPath();
+          ctx.arc(crossX, crossY, 12, 0, Math.PI * 2);
+          ctx.fillStyle = "#94A3B8";
+          ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.82)";
+          ctx.font = "12px -apple-system, sans-serif";
+          ctx.fillText("Crossing Player", crossX + 16, crossY + 4);
+        }
+
+        // HUD Pill Readout
+        ctx.fillStyle = "rgba(10, 18, 14, 0.82)";
+        ctx.fillRect(16, 14, 330, 32);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "600 12.5px -apple-system, BlinkMacSystemFont, monospace";
+        var stateTxt = crossActive
+          ? "PAUSED FOR CROSSING GOLFER  |  LOCK HELD"
+          : (speedCmd < 0.05 ? "HOLDING PARK BRAKE" : "STEREO TRACKING LOCKED");
+        ctx.fillText(stateTxt + "  (" + liveMeters + "m)", 26, 34);
+
+        requestAnimationFrame(drawSim);
+      }
+      requestAnimationFrame(drawSim);
+    })();
+  </script>
+</body>
+</html>

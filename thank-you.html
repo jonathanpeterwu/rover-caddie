@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reservation Confirmed — ROVER V1 Founders Batch #1</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div class="top-notice">
+    Founders Batch #1 Reservation Confirmed &middot; <strong>100% Refundable Anytime Before Shipment</strong>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-mark">
+        <span class="brand-icon" aria-hidden="true">R</span>
+        <span class="brand-name">ROVER V1</span>
+        <span class="brand-edition">Founders Batch #1</span>
+      </a>
+      <a href="./index.html" class="btn-secondary">Back to Product Page</a>
+    </div>
+  </header>
+
+  <main class="narrow-page">
+    <div class="prose-card">
+      <div class="eyebrow-meta">Order Deposit Received</div>
+      <h1>You're in Batch #1, <span id="ty-buyer-name">Golfer</span>.</h1>
+      <p>
+        Your <strong>$49.00 refundable deposit</strong> is locked, securing your <strong><span id="ty-locked-price">$1,499</span> Founder price</strong> ($700 off our $2,199 retail MSRP).
+      </p>
+
+      <div class="receipt-box" style="margin:22px 0;">
+        <div class="price-breakdown-row">
+          <span>Reservation Reference</span>
+          <strong id="ty-session-ref">BATCH1-CONFIRMED</strong>
+        </div>
+        <div class="price-breakdown-row" style="margin-top:8px;">
+          <span>Deposit Paid Today (100% Refundable)</span>
+          <strong>$49.00 USD</strong>
+        </div>
+        <div class="price-breakdown-row" style="margin-top:8px;">
+          <span>Remaining Balance Due at Week-6 Ship</span>
+          <strong id="ty-balance-due">$1,450.00 USD</strong>
+        </div>
+        <div class="price-breakdown-row" style="margin-top:8px;color:var(--text-muted);font-size:12.5px;">
+          <span>Meta Pixel Conversion Status</span>
+          <span id="ty-pixel-status">Purchase ($49.00) Recorded</span>
+        </div>
+      </div>
+
+      <h2>What happens over the next 6 weeks</h2>
+      <ul>
+        <li><strong>Save Our Founder Text Number (<span id="ty-founder-sms">(415) 890-4312</span>):</strong> Every Friday afternoon, I text all 50 Batch #1 buyers an unedited 60-second video from our shop and local golf course showing your batch coming together.</li>
+        <li><strong>Week 6 Serial Sign-Off Video:</strong> Before we charge a cent of your remaining balance, we will text you a video of your exact serial-numbered ROVER V1 passing its load, hose-down, and stereo follow test.</li>
+        <li><strong>Instant 1-Click Refund Anytime:</strong> If plans change—or if you ever decide you don't want to wait—reply <strong>REFUND</strong> to any text or email <a id="ty-support-email" href="mailto:founder@rovercaddie.com">founder@rovercaddie.com</a> for a full $49 refund the same day.</li>
+      </ul>
+
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="./index.html" class="btn-primary">Return to ROVER V1</a>
+        <button type="button" class="btn-secondary" id="copy-share-btn">Share Batch #1 Link With Your Foursome</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var cfg = window.ROVER_SITE_CONFIG || {};
+      var qs = new URLSearchParams(window.location.search);
+      var sessionId = qs.get("session_id") || qs.get("payment_intent") || "";
+      var buyerName = qs.get("name") || "";
+      var extra = qs.get("extra") === "1";
+
+      if (buyerName) {
+        document.getElementById("ty-buyer-name").textContent = buyerName;
+      }
+      if (cfg.founderSmsDisplay) {
+        document.getElementById("ty-founder-sms").textContent = cfg.founderSmsDisplay;
+      }
+      if (cfg.supportEmail) {
+        var mailEl = document.getElementById("ty-support-email");
+        mailEl.textContent = cfg.supportEmail;
+        mailEl.href = "mailto:" + cfg.supportEmail;
+      }
+
+      var totalUsd = (cfg.founderPriceStandardUsd || 1499) + (extra ? (cfg.extraBatteryPriceUsd || 199) : 0);
+      var depUsd = cfg.depositUsd || 49;
+      var balUsd = totalUsd - depUsd;
+      document.getElementById("ty-locked-price").textContent = "$" + totalUsd.toLocaleString();
+      document.getElementById("ty-balance-due").textContent = "$" + balUsd.toLocaleString() + ".00 USD";
+
+      window.roverTrack("PageView", { page: "thank_you" });
+
+      // Deduplicate Meta Pixel Purchase event per Stripe session_id so refreshes never double-count CAC!
+      var statusEl = document.getElementById("ty-pixel-status");
+      if (sessionId) {
+        document.getElementById("ty-session-ref").textContent = sessionId.slice(0, 24).toUpperCase();
+        var dedupeKey = "rover_purchase_fired_" + sessionId;
+        var alreadyFired = false;
+        try {
+          alreadyFired = window.localStorage.getItem(dedupeKey) === "1";
+        } catch (e) {}
+
+        if (!alreadyFired) {
+          window.roverTrack(
+            "Purchase",
+            {
+              value: depUsd,
+              currency: "USD",
+              content_name: "ROVER V1 Batch #1 Deposit",
+              predicted_ltv: totalUsd
+            },
+            { eventID: sessionId }
+          );
+          try {
+            window.localStorage.setItem(dedupeKey, "1");
+          } catch (e) {}
+          statusEl.textContent = "Purchase ($" + depUsd + ".00) Fired Once (eventID=" + sessionId.slice(0, 12) + ")";
+        } else {
+          statusEl.textContent = "Deduplicated (Already Counted for Session)";
+        }
+      } else {
+        statusEl.textContent = "Preview Mode (Append ?session_id={CHECKOUT_SESSION_ID} in Stripe)";
+      }
+
+      // Copy share link button
+      var shareBtn = document.getElementById("copy-share-btn");
+      shareBtn.addEventListener("click", function () {
+        var homeUrl = new URL("./index.html", window.location.href).toString();
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(homeUrl);
+        }
+        shareBtn.textContent = "Copied Storefront Link!";
+        setTimeout(function () {
+          shareBtn.textContent = "Share Batch #1 Link With Your Foursome";
+        }, 2200);
+      });
+    })();
+  </script>
+</body>
+</html>
