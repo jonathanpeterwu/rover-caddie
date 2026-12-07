@@ -1,12 +1,16 @@
 /**
  * ROVER V1 — Single-File Storefront Configuration
  *
- * 1. Create a $49.00 Stripe Payment Link ("Collect phone numbers" = ON) and set its
- *    post-payment redirect URL to:
- *      https://<your-domain-or-github-pages-url>/thank-you.html?session_id={CHECKOUT_SESSION_ID}
- * 2. Paste your Stripe Payment Link URL(s) and 15-digit Meta Pixel ID below.
- *    While `stripeDepositStandardUrl` is empty (""), clicking Reserve opens the
- *    interactive draft reservation modal so you can preview the full funnel locally.
+ * Modes (`checkoutMode`):
+ *   - `"priority_waitlist"` (Default while `stripeDepositStandardUrl === ""`):
+ *       Shows "$0 Free Priority Reservation Today" (locks $1,499 Batch #1 Founder pricing,
+ *       $700 off $2,199 MSRP, zero card required today, pay only after Week-6 bench video).
+ *       Saves leads locally, optionally POSTs JSON to `leadWebhookUrl`, and fires a
+ *       deduplicated Meta Pixel `Lead` event on `thank-you.html`.
+ *   - `"stripe_deposit"` (Auto-enabled as soon as `stripeDepositStandardUrl` starts with `"https://"`):
+ *       Restores "$49 refundable deposit today" CTAs, routes directly to Stripe Checkout with
+ *       UTM `client_reference_id`, and fires a deduplicated Meta Pixel `Purchase` ($49.00)
+ *       event on `thank-you.html?session_id={CHECKOUT_SESSION_ID}` when `cs_...` is present.
  */
 window.ROVER_SITE_CONFIG = {
   brandName: "ROVER V1",
@@ -14,9 +18,17 @@ window.ROVER_SITE_CONFIG = {
   supportEmail: "founder@rovercaddie.com",
   founderSmsDisplay: "(415) 890-4312",
 
-  // Paste live Stripe Payment Links here when going live:
+  // Checkout mode: defaults to "priority_waitlist" when stripeDepositStandardUrl is "",
+  // and automatically switches to "stripe_deposit" once stripeDepositStandardUrl starts with "https://"
+  checkoutMode: "priority_waitlist",
+
+  // Paste live Stripe Payment Links here anytime to flip $49 deposit checkout back ON:
   stripeDepositStandardUrl: "",
   stripeDeposit36HoleUrl: "",
+
+  // Optional webhook URL (Google Apps Script / Formspree / Make) to receive JSON leads:
+  // Payload: {name, email, phone, bag, extra_battery, utm_campaign, ts}
+  leadWebhookUrl: "",
 
   // Paste your Meta Ads Pixel ID (e.g. "123456789012345") before launching ads:
   metaPixelId: "",
@@ -32,9 +44,93 @@ window.ROVER_SITE_CONFIG = {
   shipLeadTimeLabel: "6 Weeks"
 };
 
+// Resolve active checkout mode ("stripe_deposit" iff stripeDepositStandardUrl starts with "https://")
+window.roverResolveCheckoutMode = function (cfgOverride) {
+  var c = cfgOverride || window.ROVER_SITE_CONFIG || {};
+  var stdUrl = String(c.stripeDepositStandardUrl || "").trim();
+  if (stdUrl.indexOf("https://") === 0) {
+    return "stripe_deposit";
+  }
+  return "priority_waitlist";
+};
+
+// Persist priority reservation lead locally + optionally POST JSON to `leadWebhookUrl`
+window.roverSubmitPriorityLead = function (leadRecord) {
+  var cfg = window.ROVER_SITE_CONFIG || {};
+  var payload = {
+    name: String(leadRecord.name || "").trim(),
+    email: String(leadRecord.email || "").trim(),
+    phone: String(leadRecord.phone || "").trim(),
+    bag: String(leadRecord.bag || "manual_push"),
+    extra_battery: Boolean(leadRecord.extra_battery),
+    utm_campaign: String(leadRecord.utm_campaign || "direct"),
+    ts: leadRecord.ts || new Date().toISOString()
+  };
+
+  try {
+    var existing = JSON.parse(window.localStorage.getItem("rover_priority_leads") || "[]");
+    if (!Array.isArray(existing)) existing = [];
+    existing.push(payload);
+    window.localStorage.setItem("rover_priority_leads", JSON.stringify(existing));
+    window.localStorage.setItem(
+      "rover_last_reservation",
+      JSON.stringify({
+        res_id: leadRecord.res_id || "",
+        payload: payload
+      })
+    );
+  } catch (e) {}
+
+  var webhook = String(cfg.leadWebhookUrl || "").trim();
+  if (!webhook || typeof window.fetch !== "function") {
+    return Promise.resolve({ storedLocal: true, webhookSent: false });
+  }
+
+  var bodyJson = JSON.stringify(payload);
+  var reqPromise = window
+    .fetch(webhook, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: bodyJson,
+      keepalive: true
+    })
+    .then(function () {
+      return { storedLocal: true, webhookSent: true };
+    })
+    .catch(function () {
+      // Fallback for endpoints (e.g., Google Apps Script) that reject application/json preflight
+      return window
+        .fetch(webhook, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: bodyJson,
+          keepalive: true
+        })
+        .then(function () {
+          return { storedLocal: true, webhookSent: true };
+        })
+        .catch(function () {
+          return { storedLocal: true, webhookSent: false };
+        });
+    });
+
+  var timeoutPromise = new Promise(function (resolve) {
+    setTimeout(function () {
+      resolve({ storedLocal: true, webhookSent: "timeout_keepalive" });
+    }, 850);
+  });
+
+  return Promise.race([reqPromise, timeoutPromise]);
+};
+
 // Shared Meta Pixel loader + event dispatcher (safe in both draft & production)
 (function initRoverAnalytics() {
   var cfg = window.ROVER_SITE_CONFIG || {};
+  cfg.effectiveCheckoutMode = window.roverResolveCheckoutMode(cfg);
   window.roverPixelLog = window.roverPixelLog || [];
 
   if (cfg.metaPixelId && !window.fbq) {

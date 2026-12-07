@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ROVER V1 — Hands-Free AI Vision Golf Caddie | $49 Refundable Pre-Order</title>
-  <meta name="description" content="Walk 18 holes completely hands-free. No belt-clip remote, no Bluetooth dropouts. Reserve Founders Batch #1 (ships in 6 weeks) for $49 refundable today — locks $1,499 V1 pricing ($700 off $2,199 MSRP)." />
+  <title>ROVER V1 — Hands-Free AI Vision Golf Caddie | $0 Free Priority Reservation</title>
+  <meta name="description" content="Walk 18 holes completely hands-free. Zero belt clips, onboard 3D stereo vision + custom CADDIE-SAFE-1 safety silicon. Claim your $0 Free Priority Reservation for Founders Batch #1 — locks $1,499 pricing ($700 off $2,199 MSRP), zero card required today." />
   <meta property="og:type" content="product" />
   <meta property="og:url" content="https://jonathanpeterwu.github.io/rover-caddie/" />
   <meta property="og:title" content="ROVER V1 — Hands-Free AI Vision Golf Caddie ($1,499 Founder Batch)" />
-  <meta property="og:description" content="Zero belt clips. Onboard 3D stereo vision follows 6 feet behind your heels. Reserve 1 of 50 Batch #1 slots for $49 refundable today — ships in 6 weeks." />
+  <meta property="og:description" content="Zero belt clips. Onboard 3D stereo vision + custom CADDIE-SAFE-1 safety silicon. Reserve 1 of 50 Batch #1 slots ($1,499 Founder pricing, save $700 off $2,199 MSRP) — ships in 6 weeks." />
   <meta property="og:image" content="https://jonathanpeterwu.github.io/rover-caddie/assets/og_preview.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ROVER V1 — Hands-Free AI Vision Golf Caddie" />
-  <meta name="twitter:description" content="Walk 18 holes like you have a tour caddie. $49 refundable deposit locks $1,499 Batch #1 pricing ($700 off retail)." />
+  <meta name="twitter:description" content="Walk 18 holes like you have a tour caddie. Reserve Founders Batch #1 to lock $1,499 pricing ($700 off $2,199 MSRP)." />
   <meta name="twitter:image" content="https://jonathanpeterwu.github.io/rover-caddie/assets/og_preview.jpg" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="stylesheet" href="./styles.css" />
@@ -38,7 +38,7 @@
         <a href="#faq" id="nav-faq-link">FAQ</a>
       </nav>
       <button type="button" class="btn-primary" id="header-reserve-btn">
-        Reserve Batch #1 &mdash; $49
+        Reserve Batch #1 &mdash; $0 Today
       </button>
     </div>
   </header>
@@ -117,9 +117,9 @@
             </div>
 
             <div class="trust-strip">
-              <div>
-                <strong>100% Refundable</strong>
-                One-click $49 refund anytime before your caddie ships.
+              <div id="trust-slot-primary">
+                <strong>$0 Due Today</strong>
+                Zero card required today—pay only after Week-6 bench testing.
               </div>
               <div>
                 <strong>Ships in 6 Weeks</strong>
@@ -134,7 +134,7 @@
 
           <!-- Buy Box -->
           <div class="buy-panel">
-            <div class="eyebrow-meta">Founders Batch #1 &middot; Direct Pre-Order</div>
+            <div class="eyebrow-meta" id="buy-eyebrow">Founders Batch #1 &middot; Priority Reservation</div>
             <h1>Walk 18 holes like you have a tour caddie.</h1>
             <p class="hero-lead">
               Most electric push carts still make you thumb a plastic remote on every shot or clip a finicky beacon to your belt. ROVER V1 uses onboard stereo AI vision to follow 6 feet behind your heels automatically.
@@ -142,8 +142,8 @@
 
             <div class="price-ledger">
               <div class="price-headline-row">
-                <div class="deposit-due">
-                  $49 <span>refundable deposit today</span>
+                <div class="deposit-due" id="deposit-due-box">
+                  $0 <span>Free Priority Reservation Today</span>
                 </div>
                 <span class="savings-tag">Save $700 vs. Retail</span>
               </div>
@@ -153,8 +153,8 @@
                   <span><strong id="locked-total-price">$1,499</strong> <span class="strike">$2,199 MSRP</span></span>
                 </div>
                 <div class="price-breakdown-row">
-                  <span>Balance due only when ready to ship (Week 6)</span>
-                  <span id="balance-due-display">$1,450</span>
+                  <span id="balance-due-label">Pay only when caddie passes Week-6 bench test</span>
+                  <span id="balance-due-display">$1,499</span>
                 </div>
                 <div class="price-breakdown-row">
                   <span>Estimated Doorstep Delivery</span>
@@ -187,14 +187,15 @@
             </div>
 
             <button type="button" class="btn-primary cta-button-xl" id="hero-checkout-btn">
-              Reserve My ROVER V1 &mdash; $49 Refundable Deposit
+              $0 Free Priority Reservation Today
             </button>
-            <p class="guarantee-note">
-              Backed by our <a href="./legal.html#refund">1-Click Deposit Refund Guarantee</a> + 30-Day Fairway Trial.
+            <p class="guarantee-note" id="hero-guarantee-note">
+              Zero card required today &middot; Locks $1,499 Batch #1 price ($700 off $2,199 MSRP) + <a href="./legal.html#refund">30-Day Fairway Trial</a>.
             </p>
 
             <ul class="spec-quicklist">
               <li><span>Autonomy</span> <strong>Onboard Stereo AI Depth Lock (No Wi-Fi/Cell)</strong></li>
+              <li><span>Safety Silicon</span> <strong>Custom CADDIE-SAFE-1 (&lt; 3 ns STO + AUTOSAR CRC-8 Guard)</strong></li>
               <li><span>Drivetrain</span> <strong>Dual 24V 250W Brushless Hub Motors + Hill Brake</strong></li>
               <li><span>Range</span> <strong>27 Holes Standard (25.6V 20Ah LiFePO4, 3,000+ Cycles)</strong></li>
               <li><span>Folded Size</span> <strong>74 &times; 58 &times; 34 cm &middot; Fits Any Trunk</strong></li>
@@ -244,7 +245,7 @@
       </div>
     </section>
 
-    <!-- HARDWARE TRIAD -->
+    <!-- HARDWARE TRIAD + CUSTOM CADDIE-SAFE-1 SILICON HIGHLIGHT -->
     <section class="section-block" id="how-it-works">
       <div class="container">
         <div class="section-header">
@@ -291,6 +292,26 @@
             </div>
           </article>
         </div>
+
+        <div class="silicon-callout" id="caddie-safe1-highlight">
+          <div>
+            <div class="silicon-chip-tag">Custom CADDIE-SAFE-1 Hardware Safety Silicon</div>
+            <h3>Protected by custom motor-safety silicon—not fragile firmware loops.</h3>
+            <p>
+              Unlike hobbyist carts that trust software timers near bunkers and water hazards, ROVER V1 isolates motor gate drive behind our custom <strong>CADDIE-SAFE-1</strong> hardware safety silicon (`&lt; 3 ns` clock-independent Safe-Torque-Off + `AUTOSAR CRC-8` motor guard).
+            </p>
+          </div>
+          <div class="silicon-pillars">
+            <div class="silicon-pillar">
+              <strong>&lt; 3 ns Clock-Independent STO</strong>
+              <span>Hardware Safe-Torque-Off cuts motor power &amp; engages the mechanical hill brake in under 3 ns—even if the main clock halts.</span>
+            </div>
+            <div class="silicon-pillar">
+              <strong>AUTOSAR CRC-8 Motor Guard</strong>
+              <span>Sequence-locked 40-bit SPI watchdog rejects corrupted or frozen commands + 60-second arc-free battery hot-swap bridge.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -303,11 +324,11 @@
             <p>
               Hardware projects stall when they take pre-orders and spend a year waiting on overseas plastic tooling. For Batch #1 (50 units), we engineered ROVER V1 around industrial robotics modules in stock today and precision carbon-textured UV-ASA enclosures printed in-house.
             </p>
-            <p>
-              The moment you reserve your $49 spot, you join our <strong>Founders SMS Build List</strong>. Every Friday, I text all 50 buyers a raw, unedited phone video from the workbench and fairway as your caddie is built and tested.
+            <p id="pledge-copy-2">
+              The moment you claim your $0 priority reservation, you join our <strong>Founders SMS Build List</strong>. Every Friday, I text all 50 Batch #1 holders a raw, unedited phone video from the workbench and fairway—and you pay nothing until your caddie passes Week-6 bench testing.
             </p>
             <button type="button" class="btn-primary" id="pledge-reserve-btn">
-              Join Batch #1 + Weekly SMS List &mdash; $49
+              Join Batch #1 + Weekly SMS List &mdash; $0 Today
             </button>
           </div>
 
@@ -354,7 +375,7 @@
             <tbody>
               <tr>
                 <td>Price</td>
-                <td class="highlight-col">$1,499 Founder ($49 today)</td>
+                <td class="highlight-col" id="comp-price-cell">$1,499 Founder ($0 today)</td>
                 <td>$2,299 – $2,699</td>
                 <td>$1,099 – $1,599</td>
               </tr>
@@ -365,8 +386,8 @@
                 <td>Manual Thumb Remote Only</td>
               </tr>
               <tr>
-                <td>Obstacle &amp; Golfer Stopping</td>
-                <td class="highlight-col">Real-Time 3D Depth Stop (&lt; 0.5m)</td>
+                <td>Obstacle &amp; Motor Safety</td>
+                <td class="highlight-col">3D Depth Stop + Custom CADDIE-SAFE-1 (&lt; 3 ns STO)</td>
                 <td>Blind Ultrasonic / None</td>
                 <td>None (Runs Into Bunkers if Distracted)</td>
               </tr>
@@ -392,14 +413,14 @@
     <section class="section-block" id="faq">
       <div class="container">
         <div class="section-header">
-          <h2>Straight answers before you put down $49.</h2>
+          <h2 id="faq-heading">Straight answers before you claim your priority spot.</h2>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary id="faq-q1">How does the $49 refundable deposit work?</summary>
-            <p>
-              Your $49 deposit reserves one of the 50 Batch #1 build slots and locks in the $1,499 Founder price ($700 below our $2,199 retail MSRP). You are not charged the remaining $1,450 until Week 6 when we text you a video of your completed caddie passing bench inspection. Reply "REFUND" to any text or email prior to shipment for a full $49 refund the same business day.
+            <summary id="faq-q1">How does the $0 Free Priority Reservation work?</summary>
+            <p id="faq-a1">
+              Your $0 Free Priority Reservation holds one of the 50 Founders Batch #1 build slots and locks in the $1,499 Founder price ($700 off our $2,199 retail MSRP)—with zero credit card required today. You pay nothing until Week 6 when we text you a video of your completed caddie passing bench &amp; hose-down testing and your unit is ready to ship.
             </p>
           </details>
           <details class="faq-item">
@@ -440,25 +461,25 @@
   <!-- Mobile Sticky Bottom CTA -->
   <div class="mobile-sticky-cta">
     <div>
-      <strong style="display:block;font-size:15px;">$49 Deposit Today</strong>
-      <span style="font-size:12px;color:var(--text-secondary);">Locks $1,499 ($700 Off) &middot; 6-Wk Ship</span>
+      <strong id="mobile-sticky-title" style="display:block;font-size:15px;">$0 Free Priority Reservation Today</strong>
+      <span id="mobile-sticky-sub" style="font-size:12px;color:var(--text-secondary);">Locks $1,499 ($700 Off) &middot; Zero Card Today</span>
     </div>
-    <button type="button" class="btn-primary" id="mobile-reserve-btn">Reserve Now</button>
+    <button type="button" class="btn-primary" id="mobile-reserve-btn">Reserve Free</button>
   </div>
 
-  <!-- Draft / Fallback Pre-Order Checkout Modal (auto-bypassed once stripeDepositStandardUrl is set in config.js) -->
+  <!-- Priority Reservation / Fallback Pre-Order Modal (auto-bypassed once stripeDepositStandardUrl starts with "https://") -->
   <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <div class="modal-top">
         <div>
-          <div class="eyebrow-meta" style="margin-bottom:4px;">Batch #1 Reservation</div>
-          <h3 id="modal-title" style="font-size:21px;letter-spacing:-0.02em;">Reserve Your ROVER V1 ($49)</h3>
+          <div class="eyebrow-meta" id="modal-eyebrow" style="margin-bottom:4px;">Batch #1 Priority Reservation &middot; Zero Card Today</div>
+          <h3 id="modal-title" style="font-size:21px;letter-spacing:-0.02em;">$0 Free Priority Reservation Today</h3>
         </div>
         <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close checkout modal">&times;</button>
       </div>
 
       <div class="sms-callout">
-        <strong>Weekly Founder Build Texts:</strong> Enter your mobile number below so we can text you every Friday's shop &amp; fairway build video (plus your unit's Week-6 serial test clip).
+        <strong>Weekly Founder Build Texts:</strong> Enter your mobile number below so we can text you every Friday's shop &amp; fairway build video (plus your unit's Week-6 serial test clip before you pay a cent).
       </div>
 
       <form id="preorder-form">
@@ -467,7 +488,7 @@
           <input type="text" id="buyer-name" required placeholder="Alex Morgan" autocomplete="name" />
         </div>
         <div class="form-field">
-          <label for="buyer-email">Email Address (Order Receipt)</label>
+          <label for="buyer-email">Email Address (Priority Confirmation)</label>
           <input type="email" id="buyer-email" required placeholder="alex@example.com" autocomplete="email" />
         </div>
         <div class="form-field">
@@ -486,20 +507,20 @@
 
         <div class="receipt-box" style="margin-bottom:16px;">
           <div class="price-breakdown-row">
-            <span>Due Today (100% Refundable Deposit)</span>
-            <strong>$49.00</strong>
+            <span id="modal-due-label">Due Today (Zero Card Required)</span>
+            <strong id="modal-due-amount">$0.00</strong>
           </div>
           <div class="price-breakdown-row" style="margin-top:4px;color:var(--text-secondary);">
             <span id="modal-config-summary">ROVER V1 (27-Hole Standard Pack)</span>
-            <span id="modal-balance-summary">$1,450 at Week 6 ship</span>
+            <span id="modal-balance-summary">$1,499 after Week-6 bench test</span>
           </div>
         </div>
 
         <button type="submit" class="btn-primary cta-button-xl" id="submit-deposit-btn">
-          Continue &amp; Lock Batch #1 Spot ($49)
+          Lock Batch #1 Priority Spot &mdash; $0 Today
         </button>
         <p class="guarantee-note" style="margin-top:10px;">
-          By reserving, you agree to our <a href="./legal.html#refund">Refund Terms</a> &amp; <a href="./legal.html#sms">Weekly SMS Updates</a> (reply STOP anytime).
+          Zero obligation today &middot; Locks $1,499 Founder price ($700 off $2,199 MSRP) &amp; <a href="./legal.html#sms">Weekly SMS Updates</a> (reply STOP anytime).
         </p>
       </form>
     </div>
@@ -508,7 +529,8 @@
   <script>
     (function () {
       var cfg = window.ROVER_SITE_CONFIG || {};
-      window.roverTrack("PageView", { page: "index" });
+      var resolveMode = window.roverResolveCheckoutMode || function () { return "priority_waitlist"; };
+      window.roverTrack("PageView", { page: "index", checkout_mode: resolveMode(cfg) });
 
       // Sync Batch #1 allocation bar from config
       var totalSlots = cfg.batchTotalSlots || 50;
@@ -535,31 +557,112 @@
         });
       });
 
-      // Extra Battery Add-on Toggle
+      // Extra Battery Add-on + Dual-Mode ("priority_waitlist" vs "stripe_deposit") UI Sync
       var addonCheckbox = document.getElementById("addon-extra-battery");
       var addonLabel = document.getElementById("battery-addon-label");
       var lockedTotalEl = document.getElementById("locked-total-price");
+      var balanceDueLabelEl = document.getElementById("balance-due-label");
       var balanceDueEl = document.getElementById("balance-due-display");
       var modalConfigSummary = document.getElementById("modal-config-summary");
       var modalBalanceSummary = document.getElementById("modal-balance-summary");
 
-      function syncPricing() {
+      function syncPricingAndMode() {
+        var mode = resolveMode(cfg);
+        var isStripe = mode === "stripe_deposit";
         var extra = addonCheckbox.checked;
         addonLabel.classList.toggle("selected", extra);
+
         var base = cfg.founderPriceStandardUsd || 1499;
+        var msrp = cfg.retailMsrpUsd || 2199;
+        var savings = msrp - base;
         var bump = extra ? (cfg.extraBatteryPriceUsd || 199) : 0;
-        var dep = cfg.depositUsd || 49;
+        var dep = isStripe ? (cfg.depositUsd || 49) : 0;
         var total = base + bump;
         var balance = total - dep;
+
         lockedTotalEl.textContent = "$" + total.toLocaleString();
         balanceDueEl.textContent = "$" + balance.toLocaleString();
         modalConfigSummary.textContent = extra
           ? "ROVER V1 + 2nd 24V LiFePO4 Pack (36+ Holes)"
           : "ROVER V1 (27-Hole Standard Pack)";
-        modalBalanceSummary.textContent = "$" + balance.toLocaleString() + " at Week 6 ship";
+
+        if (isStripe) {
+          document.title = "ROVER V1 — Hands-Free AI Vision Golf Caddie | $" + dep + " Refundable Pre-Order";
+          document.getElementById("header-reserve-btn").innerHTML = "Reserve Batch #1 &mdash; $" + dep;
+          document.getElementById("trust-slot-primary").innerHTML =
+            "<strong>100% Refundable</strong>One-click $" + dep + " refund anytime before your caddie ships.";
+          document.getElementById("buy-eyebrow").innerHTML = "Founders Batch #1 &middot; Direct Pre-Order";
+          document.getElementById("deposit-due-box").innerHTML =
+            "$" + dep + " <span>refundable deposit today</span>";
+          balanceDueLabelEl.textContent = "Balance due only when ready to ship (Week 6)";
+          document.getElementById("hero-checkout-btn").innerHTML =
+            "Reserve My ROVER V1 &mdash; $" + dep + " Refundable Deposit";
+          document.getElementById("hero-guarantee-note").innerHTML =
+            'Backed by our <a href="./legal.html#refund">1-Click Deposit Refund Guarantee</a> + 30-Day Fairway Trial.';
+          document.getElementById("pledge-copy-2").innerHTML =
+            "The moment you reserve your $" + dep + " spot, you join our <strong>Founders SMS Build List</strong>. Every Friday, I text all 50 buyers a raw, unedited phone video from the workbench and fairway as your caddie is built and tested.";
+          document.getElementById("pledge-reserve-btn").innerHTML =
+            "Join Batch #1 + Weekly SMS List &mdash; $" + dep;
+          document.getElementById("comp-price-cell").textContent =
+            "$" + base.toLocaleString() + " Founder ($" + dep + " today)";
+          document.getElementById("faq-heading").textContent =
+            "Straight answers before you put down $" + dep + ".";
+          document.getElementById("faq-q1").textContent =
+            "How does the $" + dep + " refundable deposit work?";
+          document.getElementById("faq-a1").textContent =
+            "Your $" + dep + " deposit reserves one of the 50 Batch #1 build slots and locks in the $" + base.toLocaleString() + " Founder price ($" + savings.toLocaleString() + " below our $" + msrp.toLocaleString() + " retail MSRP). You are not charged the remaining $" + (base - dep).toLocaleString() + " until Week 6 when we text you a video of your completed caddie passing bench inspection. Reply \"REFUND\" to any text or email prior to shipment for a full $" + dep + " refund the same business day.";
+          document.getElementById("mobile-sticky-title").textContent = "$" + dep + " Deposit Today";
+          document.getElementById("mobile-sticky-sub").innerHTML =
+            "Locks $" + base.toLocaleString() + " ($" + savings.toLocaleString() + " Off) &middot; 6-Wk Ship";
+          document.getElementById("mobile-reserve-btn").textContent = "Reserve Now";
+          document.getElementById("modal-eyebrow").textContent = "Batch #1 Reservation";
+          document.getElementById("modal-title").textContent = "Reserve Your ROVER V1 ($" + dep + ")";
+          document.getElementById("modal-due-label").textContent = "Due Today (100% Refundable Deposit)";
+          document.getElementById("modal-due-amount").textContent = "$" + dep + ".00";
+          modalBalanceSummary.textContent = "$" + balance.toLocaleString() + " at Week 6 ship";
+          document.getElementById("submit-deposit-btn").innerHTML =
+            "Continue &amp; Lock Batch #1 Spot ($" + dep + ")";
+        } else {
+          document.title = "ROVER V1 — Hands-Free AI Vision Golf Caddie | $0 Free Priority Reservation";
+          document.getElementById("header-reserve-btn").innerHTML = "Reserve Batch #1 &mdash; $0 Today";
+          document.getElementById("trust-slot-primary").innerHTML =
+            "<strong>$0 Due Today</strong>Zero card required today—pay only after Week-6 bench testing.";
+          document.getElementById("buy-eyebrow").innerHTML = "Founders Batch #1 &middot; Priority Reservation";
+          document.getElementById("deposit-due-box").innerHTML =
+            "$0 <span>Free Priority Reservation Today</span>";
+          balanceDueLabelEl.textContent = "Pay only when caddie passes Week-6 bench test";
+          document.getElementById("hero-checkout-btn").textContent =
+            "$0 Free Priority Reservation Today";
+          document.getElementById("hero-guarantee-note").innerHTML =
+            'Zero card required today &middot; Locks $' + base.toLocaleString() + ' Batch #1 price ($' + savings.toLocaleString() + ' off $' + msrp.toLocaleString() + ' MSRP) + <a href="./legal.html#refund">30-Day Fairway Trial</a>.';
+          document.getElementById("pledge-copy-2").innerHTML =
+            "The moment you claim your $0 priority reservation, you join our <strong>Founders SMS Build List</strong>. Every Friday, I text all 50 Batch #1 holders a raw, unedited phone video from the workbench and fairway—and you pay nothing until your caddie passes Week-6 bench testing.";
+          document.getElementById("pledge-reserve-btn").innerHTML =
+            "Join Batch #1 + Weekly SMS List &mdash; $0 Today";
+          document.getElementById("comp-price-cell").textContent =
+            "$" + base.toLocaleString() + " Founder ($0 today)";
+          document.getElementById("faq-heading").textContent =
+            "Straight answers before you claim your priority spot.";
+          document.getElementById("faq-q1").textContent =
+            "How does the $0 Free Priority Reservation work?";
+          document.getElementById("faq-a1").textContent =
+            "Your $0 Free Priority Reservation holds one of the 50 Founders Batch #1 build slots and locks in the $" + base.toLocaleString() + " Founder price ($" + savings.toLocaleString() + " off our $" + msrp.toLocaleString() + " retail MSRP)—with zero credit card required today. You pay nothing until Week 6 when we text you a video of your completed caddie passing bench & hose-down testing and your unit is ready to ship.";
+          document.getElementById("mobile-sticky-title").textContent = "$0 Free Priority Reservation Today";
+          document.getElementById("mobile-sticky-sub").innerHTML =
+            "Locks $" + base.toLocaleString() + " ($" + savings.toLocaleString() + " Off) &middot; Zero Card Today";
+          document.getElementById("mobile-reserve-btn").textContent = "Reserve Free";
+          document.getElementById("modal-eyebrow").innerHTML =
+            "Batch #1 Priority Reservation &middot; Zero Card Today";
+          document.getElementById("modal-title").textContent = "$0 Free Priority Reservation Today";
+          document.getElementById("modal-due-label").textContent = "Due Today (Zero Card Required)";
+          document.getElementById("modal-due-amount").textContent = "$0.00";
+          modalBalanceSummary.textContent = "$" + balance.toLocaleString() + " after Week-6 bench test";
+          document.getElementById("submit-deposit-btn").innerHTML =
+            "Lock Batch #1 Priority Spot &mdash; $0 Today";
+        }
       }
-      addonCheckbox.addEventListener("change", syncPricing);
-      syncPricing();
+      addonCheckbox.addEventListener("change", syncPricingAndMode);
+      syncPricingAndMode();
 
       // Build UTM client_reference_id for Stripe attribution back to Meta Static Ad #1..#4
       function decorateStripeUrl(rawUrl, extraBattery) {
@@ -579,13 +682,17 @@
         }
       }
 
-      // Reserve CTA Handler (Routes straight to Stripe Payment Link if configured; else opens preview modal)
+      // Reserve CTA Handler (Routes straight to Stripe Payment Link if configured; else opens $0 Priority Reservation modal)
       var modal = document.getElementById("checkout-modal");
       function handleReserveClick() {
         var extra = addonCheckbox.checked;
+        var mode = resolveMode(cfg);
+        var isStripe = mode === "stripe_deposit";
+
         window.roverTrack("InitiateCheckout", {
-          value: cfg.depositUsd || 49,
+          value: isStripe ? (cfg.depositUsd || 49) : 0,
           currency: "USD",
+          checkout_mode: mode,
           content_ids: [extra ? "rover_v1_36hole" : "rover_v1_standard"]
         });
 
@@ -593,12 +700,12 @@
           ? (cfg.stripeDeposit36HoleUrl || cfg.stripeDepositStandardUrl)
           : cfg.stripeDepositStandardUrl;
 
-        if (targetStripe && targetStripe.indexOf("https://") === 0) {
+        if (isStripe && targetStripe && targetStripe.indexOf("https://") === 0) {
           window.location.href = decorateStripeUrl(targetStripe, extra);
           return;
         }
 
-        syncPricing();
+        syncPricingAndMode();
         modal.classList.add("open");
         setTimeout(function () {
           document.getElementById("buyer-name").focus();
@@ -622,18 +729,50 @@
         if (e.target === modal) modal.classList.remove("open");
       });
 
-      // Draft Modal Submit -> Redirects to thank-you.html just like Stripe Checkout!
+      // Priority Reservation Submit -> Stores locally, POSTs JSON to leadWebhookUrl if set, then redirects to thank-you.html
+      var submitBtn = document.getElementById("submit-deposit-btn");
       document.getElementById("preorder-form").addEventListener("submit", function (e) {
         e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Locking Your Batch #1 Spot...";
+
+        var qs = new URLSearchParams(window.location.search);
         var name = document.getElementById("buyer-name").value.trim() || "Golfer";
+        var email = document.getElementById("buyer-email").value.trim() || "";
         var phone = document.getElementById("buyer-phone").value.trim() || "";
-        var extra = addonCheckbox.checked ? "1" : "0";
-        var sid = "demo_" + Date.now();
-        var nextUrl = "./thank-you.html?session_id=" + encodeURIComponent(sid)
-          + "&name=" + encodeURIComponent(name)
-          + "&phone=" + encodeURIComponent(phone)
-          + "&extra=" + extra;
-        window.location.href = nextUrl;
+        var bag = document.getElementById("buyer-bag").value || "manual_push";
+        var extraBool = Boolean(addonCheckbox.checked);
+        var utmCampaign = qs.get("utm_campaign") || "direct";
+        var ts = new Date().toISOString();
+        var resId = "res_" + Date.now();
+
+        var leadRecord = {
+          res_id: resId,
+          name: name,
+          email: email,
+          phone: phone,
+          bag: bag,
+          extra_battery: extraBool,
+          utm_campaign: utmCampaign,
+          ts: ts
+        };
+
+        var dispatch = (typeof window.roverSubmitPriorityLead === "function")
+          ? window.roverSubmitPriorityLead(leadRecord)
+          : Promise.resolve();
+
+        dispatch.finally(function () {
+          var nextParams = new URLSearchParams();
+          nextParams.set("res_id", resId);
+          nextParams.set("mode", "priority_waitlist");
+          nextParams.set("name", name);
+          nextParams.set("email", email);
+          nextParams.set("phone", phone);
+          nextParams.set("bag", bag);
+          nextParams.set("extra", extraBool ? "1" : "0");
+          nextParams.set("utm_campaign", utmCampaign);
+          window.location.href = "./thank-you.html?" + nextParams.toString();
+        });
       });
 
       // Interactive Top-Down Stereo Vision Fairway Canvas

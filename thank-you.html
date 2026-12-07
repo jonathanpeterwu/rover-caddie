@@ -10,8 +10,8 @@
   <script src="./config.js"></script>
 </head>
 <body>
-  <div class="top-notice">
-    Founders Batch #1 Reservation Confirmed &middot; <strong>100% Refundable Anytime Before Shipment</strong>
+  <div class="top-notice" id="ty-top-notice">
+    Founders Batch #1 Priority Reservation Confirmed &middot; <strong>Zero Card Charged Today</strong>
   </div>
 
   <header class="site-header">
@@ -27,36 +27,40 @@
 
   <main class="narrow-page">
     <div class="prose-card">
-      <div class="eyebrow-meta">Order Deposit Received</div>
+      <div class="eyebrow-meta" id="ty-eyebrow">Priority Reservation Locked</div>
       <h1>You're in Batch #1, <span id="ty-buyer-name">Golfer</span>.</h1>
-      <p>
-        Your <strong>$49.00 refundable deposit</strong> is locked, securing your <strong><span id="ty-locked-price">$1,499</span> Founder price</strong> ($700 off our $2,199 retail MSRP).
+      <p id="ty-lead-copy">
+        Your <strong>$0 Free Priority Reservation</strong> is locked, securing your <strong><span id="ty-locked-price">$1,499</span> Founder price</strong> ($700 off our $2,199 retail MSRP)—with zero credit card required today.
       </p>
 
       <div class="receipt-box" style="margin:22px 0;">
         <div class="price-breakdown-row">
           <span>Reservation Reference</span>
-          <strong id="ty-session-ref">BATCH1-CONFIRMED</strong>
+          <strong id="ty-session-ref">BATCH1-PRIORITY</strong>
         </div>
         <div class="price-breakdown-row" style="margin-top:8px;">
-          <span>Deposit Paid Today (100% Refundable)</span>
-          <strong>$49.00 USD</strong>
+          <span id="ty-paid-today-label">Paid Today (Zero Card Required)</span>
+          <strong id="ty-paid-today-amount">$0.00 USD</strong>
         </div>
         <div class="price-breakdown-row" style="margin-top:8px;">
-          <span>Remaining Balance Due at Week-6 Ship</span>
-          <strong id="ty-balance-due">$1,450.00 USD</strong>
+          <span id="ty-balance-label">Locked Price (Due Only After Week-6 Bench Test)</span>
+          <strong id="ty-balance-due">$1,499.00 USD</strong>
+        </div>
+        <div class="price-breakdown-row" id="ty-contact-row" style="margin-top:8px;display:none;">
+          <span>Friday SMS &amp; Receipt Contact</span>
+          <span id="ty-contact-summary" style="font-weight:500;color:var(--text-primary);"></span>
         </div>
         <div class="price-breakdown-row" style="margin-top:8px;color:var(--text-muted);font-size:12.5px;">
           <span>Meta Pixel Conversion Status</span>
-          <span id="ty-pixel-status">Purchase ($49.00) Recorded</span>
+          <span id="ty-pixel-status">Lead ($0.00 Priority Reservation) Recorded</span>
         </div>
       </div>
 
       <h2>What happens over the next 6 weeks</h2>
       <ul>
-        <li><strong>Save Our Founder Text Number (<span id="ty-founder-sms">(415) 890-4312</span>):</strong> Every Friday afternoon, I text all 50 Batch #1 buyers an unedited 60-second video from our shop and local golf course showing your batch coming together.</li>
-        <li><strong>Week 6 Serial Sign-Off Video:</strong> Before we charge a cent of your remaining balance, we will text you a video of your exact serial-numbered ROVER V1 passing its load, hose-down, and stereo follow test.</li>
-        <li><strong>Instant 1-Click Refund Anytime:</strong> If plans change—or if you ever decide you don't want to wait—reply <strong>REFUND</strong> to any text or email <a id="ty-support-email" href="mailto:founder@rovercaddie.com">founder@rovercaddie.com</a> for a full $49 refund the same day.</li>
+        <li><strong>Save Our Founder Text Number (<span id="ty-founder-sms">(415) 890-4312</span>):</strong> Every Friday afternoon, I text all 50 Batch #1 holders an unedited 60-second video from our shop and local golf course showing your batch coming together.</li>
+        <li><strong>Week 6 Serial Sign-Off Video:</strong> Before you pay a cent toward your <span id="ty-week6-amount">$1,499</span> Founder price, we text you a video of your exact serial-numbered ROVER V1 passing its 30 lb bag load, hose-down, and stereo follow test.</li>
+        <li id="ty-cancel-bullet"><strong>Zero Obligation Anytime:</strong> Plans changed? Simply reply <strong>RELEASE</strong> to any Friday SMS or email <a id="ty-support-email" href="mailto:founder@rovercaddie.com">founder@rovercaddie.com</a> to release your Batch #1 priority slot to the next golfer in line.</li>
       </ul>
 
       <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">
@@ -70,9 +74,30 @@
     (function () {
       var cfg = window.ROVER_SITE_CONFIG || {};
       var qs = new URLSearchParams(window.location.search);
-      var sessionId = qs.get("session_id") || qs.get("payment_intent") || "";
-      var buyerName = qs.get("name") || "";
-      var extra = qs.get("extra") === "1";
+
+      var sessionId = (qs.get("session_id") || qs.get("payment_intent") || "").trim();
+      var resId = (qs.get("res_id") || "").trim();
+
+      // Hydrate fallback lead details from localStorage if user refreshed without full query params
+      var storedLead = null;
+      try {
+        storedLead = JSON.parse(window.localStorage.getItem("rover_last_reservation") || "null");
+      } catch (e) {}
+      var savedPayload = (storedLead && storedLead.payload) || {};
+
+      var buyerName = (qs.get("name") || savedPayload.name || "").trim();
+      var buyerEmail = (qs.get("email") || savedPayload.email || "").trim();
+      var buyerPhone = (qs.get("phone") || savedPayload.phone || "").trim();
+      var utmCampaign = (qs.get("utm_campaign") || savedPayload.utm_campaign || "direct").trim();
+      var extraParam = qs.get("extra");
+      var extra = extraParam !== null ? extraParam === "1" : Boolean(savedPayload.extra_battery);
+
+      if (!resId && storedLead && storedLead.res_id && !sessionId) {
+        resId = String(storedLead.res_id);
+      }
+
+      // Real Stripe Checkout sessions always start with `cs_` (cs_live_... or cs_test_...)
+      var isRealStripeSession = /^cs_[A-Za-z0-9_]+/.test(sessionId);
 
       if (buyerName) {
         document.getElementById("ty-buyer-name").textContent = buyerName;
@@ -80,31 +105,48 @@
       if (cfg.founderSmsDisplay) {
         document.getElementById("ty-founder-sms").textContent = cfg.founderSmsDisplay;
       }
-      if (cfg.supportEmail) {
-        var mailEl = document.getElementById("ty-support-email");
-        mailEl.textContent = cfg.supportEmail;
-        mailEl.href = "mailto:" + cfg.supportEmail;
+
+      if (buyerPhone || buyerEmail) {
+        var contactRow = document.getElementById("ty-contact-row");
+        var contactSummary = document.getElementById("ty-contact-summary");
+        contactRow.style.display = "flex";
+        contactSummary.textContent = [buyerPhone, buyerEmail].filter(Boolean).join(" · ");
       }
 
-      var totalUsd = (cfg.founderPriceStandardUsd || 1499) + (extra ? (cfg.extraBatteryPriceUsd || 199) : 0);
+      var baseUsd = cfg.founderPriceStandardUsd || 1499;
+      var msrpUsd = cfg.retailMsrpUsd || 2199;
+      var savingsUsd = msrpUsd - baseUsd;
+      var totalUsd = baseUsd + (extra ? (cfg.extraBatteryPriceUsd || 199) : 0);
       var depUsd = cfg.depositUsd || 49;
-      var balUsd = totalUsd - depUsd;
-      document.getElementById("ty-locked-price").textContent = "$" + totalUsd.toLocaleString();
-      document.getElementById("ty-balance-due").textContent = "$" + balUsd.toLocaleString() + ".00 USD";
 
-      window.roverTrack("PageView", { page: "thank_you" });
-
-      // Deduplicate Meta Pixel Purchase event per Stripe session_id so refreshes never double-count CAC!
       var statusEl = document.getElementById("ty-pixel-status");
-      if (sessionId) {
+
+      if (isRealStripeSession) {
+        // $49.00 Stripe Deposit Confirmation + Deduplicated `Purchase` Event
+        var balUsd = totalUsd - depUsd;
+        document.getElementById("ty-top-notice").innerHTML =
+          "Founders Batch #1 Reservation Confirmed &middot; <strong>100% Refundable Anytime Before Shipment</strong>";
+        document.getElementById("ty-eyebrow").textContent = "Order Deposit Received";
+        document.getElementById("ty-lead-copy").innerHTML =
+          "Your <strong>$" + depUsd.toFixed(2) + " refundable deposit</strong> is locked, securing your <strong><span id=\"ty-locked-price\">$" + totalUsd.toLocaleString() + "</span> Founder price</strong> ($" + savingsUsd.toLocaleString() + " off our $" + msrpUsd.toLocaleString() + " retail MSRP).";
         document.getElementById("ty-session-ref").textContent = sessionId.slice(0, 24).toUpperCase();
-        var dedupeKey = "rover_purchase_fired_" + sessionId;
-        var alreadyFired = false;
+        document.getElementById("ty-paid-today-label").textContent = "Deposit Paid Today (100% Refundable)";
+        document.getElementById("ty-paid-today-amount").textContent = "$" + depUsd.toFixed(2) + " USD";
+        document.getElementById("ty-balance-label").textContent = "Remaining Balance Due at Week-6 Ship";
+        document.getElementById("ty-balance-due").textContent = "$" + balUsd.toLocaleString() + ".00 USD";
+        document.getElementById("ty-week6-amount").textContent = "$" + balUsd.toLocaleString();
+        document.getElementById("ty-cancel-bullet").innerHTML =
+          '<strong>Instant 1-Click Refund Anytime:</strong> If plans change—or if you ever decide you don\'t want to wait—reply <strong>REFUND</strong> to any text or email <a id="ty-support-email" href="mailto:' + (cfg.supportEmail || "founder@rovercaddie.com") + '">' + (cfg.supportEmail || "founder@rovercaddie.com") + "</a> for a full $" + depUsd + " refund the same day.";
+
+        window.roverTrack("PageView", { page: "thank_you", checkout_mode: "stripe_deposit" });
+
+        var purchaseDedupeKey = "rover_purchase_fired_" + sessionId;
+        var purchaseAlreadyFired = false;
         try {
-          alreadyFired = window.localStorage.getItem(dedupeKey) === "1";
+          purchaseAlreadyFired = window.localStorage.getItem(purchaseDedupeKey) === "1";
         } catch (e) {}
 
-        if (!alreadyFired) {
+        if (!purchaseAlreadyFired) {
           window.roverTrack(
             "Purchase",
             {
@@ -116,14 +158,57 @@
             { eventID: sessionId }
           );
           try {
-            window.localStorage.setItem(dedupeKey, "1");
+            window.localStorage.setItem(purchaseDedupeKey, "1");
           } catch (e) {}
-          statusEl.textContent = "Purchase ($" + depUsd + ".00) Fired Once (eventID=" + sessionId.slice(0, 12) + ")";
+          statusEl.textContent = "Purchase ($" + depUsd.toFixed(2) + ") Fired Once (eventID=" + sessionId.slice(0, 14) + ")";
         } else {
-          statusEl.textContent = "Deduplicated (Already Counted for Session)";
+          statusEl.textContent = "Purchase Deduplicated (Already Counted for Session)";
         }
       } else {
-        statusEl.textContent = "Preview Mode (Append ?session_id={CHECKOUT_SESSION_ID} in Stripe)";
+        // $0 Priority Reservation Confirmation + Deduplicated `Lead` Event
+        var supportMail = cfg.supportEmail || "founder@rovercaddie.com";
+        var mailEl = document.getElementById("ty-support-email");
+        if (mailEl) {
+          mailEl.textContent = supportMail;
+          mailEl.href = "mailto:" + supportMail;
+        }
+        document.getElementById("ty-locked-price").textContent = "$" + totalUsd.toLocaleString();
+        document.getElementById("ty-balance-due").textContent = "$" + totalUsd.toLocaleString() + ".00 USD";
+        document.getElementById("ty-week6-amount").textContent = "$" + totalUsd.toLocaleString();
+
+        window.roverTrack("PageView", { page: "thank_you", checkout_mode: "priority_waitlist" });
+
+        var leadRef = resId || sessionId || "";
+        if (leadRef) {
+          document.getElementById("ty-session-ref").textContent = leadRef.slice(0, 24).toUpperCase();
+          var leadDedupeKey = "rover_lead_fired_" + leadRef;
+          var leadAlreadyFired = false;
+          try {
+            leadAlreadyFired = window.localStorage.getItem(leadDedupeKey) === "1";
+          } catch (e) {}
+
+          if (!leadAlreadyFired) {
+            window.roverTrack(
+              "Lead",
+              {
+                value: 0,
+                currency: "USD",
+                content_name: "ROVER V1 Batch #1 Priority Reservation",
+                predicted_ltv: totalUsd,
+                utm_campaign: utmCampaign
+              },
+              { eventID: leadRef }
+            );
+            try {
+              window.localStorage.setItem(leadDedupeKey, "1");
+            } catch (e) {}
+            statusEl.textContent = "Lead ($0 Priority Reservation) Fired Once (eventID=" + leadRef.slice(0, 14) + ")";
+          } else {
+            statusEl.textContent = "Lead Deduplicated (Already Counted for Reservation)";
+          }
+        } else {
+          statusEl.textContent = "Preview Mode (Submit $0 Priority Form or ?session_id=cs_...)";
+        }
       }
 
       // Copy share link button
