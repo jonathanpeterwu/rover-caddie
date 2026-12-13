@@ -26,9 +26,9 @@ window.ROVER_SITE_CONFIG = {
   stripeDepositStandardUrl: "",
   stripeDeposit36HoleUrl: "",
 
-  // Optional webhook URL (Google Apps Script / Formspree / Make) to receive JSON leads:
-  // Payload: {name, email, phone, bag, extra_battery, utm_campaign, ts}
-  leadWebhookUrl: "",
+  // Live webhook URL (Render rover-caddie-leads; optionally forwards to Google Apps Script):
+  // Payload: {res_id, name, email, phone, bag, extra_battery, utm_campaign, ts}
+  leadWebhookUrl: "https://rover-caddie-leads.onrender.com/lead",
 
   // Paste your Meta Ads Pixel ID (e.g. "123456789012345") before launching ads:
   metaPixelId: "",
