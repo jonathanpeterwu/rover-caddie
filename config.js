@@ -58,6 +58,7 @@ window.roverResolveCheckoutMode = function (cfgOverride) {
 window.roverSubmitPriorityLead = function (leadRecord) {
   var cfg = window.ROVER_SITE_CONFIG || {};
   var payload = {
+    res_id: String(leadRecord.res_id || "").trim(),
     name: String(leadRecord.name || "").trim(),
     email: String(leadRecord.email || "").trim(),
     phone: String(leadRecord.phone || "").trim(),
@@ -75,7 +76,7 @@ window.roverSubmitPriorityLead = function (leadRecord) {
     window.localStorage.setItem(
       "rover_last_reservation",
       JSON.stringify({
-        res_id: leadRecord.res_id || "",
+        res_id: payload.res_id,
         payload: payload
       })
     );
@@ -87,36 +88,41 @@ window.roverSubmitPriorityLead = function (leadRecord) {
   }
 
   var bodyJson = JSON.stringify(payload);
-  var reqPromise = window
-    .fetch(webhook, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json"
-      },
-      body: bodyJson,
-      keepalive: true
-    })
-    .then(function () {
-      return { storedLocal: true, webhookSent: true };
-    })
-    .catch(function () {
-      // Fallback for endpoints (e.g., Google Apps Script) that reject application/json preflight
-      return window
+  var isAppsScript = webhook.indexOf("script.google.com") !== -1;
+
+  var sendNoCors = function () {
+    return window
+      .fetch(webhook, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: bodyJson,
+        keepalive: true
+      })
+      .then(function () {
+        return { storedLocal: true, webhookSent: true };
+      })
+      .catch(function () {
+        return { storedLocal: true, webhookSent: false };
+      });
+  };
+
+  var reqPromise = isAppsScript
+    ? sendNoCors()
+    : window
         .fetch(webhook, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
           body: bodyJson,
           keepalive: true
         })
         .then(function () {
           return { storedLocal: true, webhookSent: true };
         })
-        .catch(function () {
-          return { storedLocal: true, webhookSent: false };
-        });
-    });
+        .catch(sendNoCors);
 
   var timeoutPromise = new Promise(function (resolve) {
     setTimeout(function () {
