@@ -1,0 +1,14 @@
+{
+  "name": "rover-caddie-leads-webhook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Zero-dependency lead-capture webhook for ROVER V1 Founders Batch #1 storefront",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
